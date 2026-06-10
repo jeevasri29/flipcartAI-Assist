@@ -1,0 +1,1097 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlipAssist Commerce</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #f1f3f6;
+        color: #212121;
+      }
+
+      /* HEADER */
+      .header {
+        background: #2874f0;
+        color: white;
+        padding: 14px 20px;
+        text-align: center;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+      .header span {
+        margin-right: 8px;
+      }
+
+      /* BANNER */
+      .banner {
+        background: linear-gradient(
+          135deg,
+          #1a6bcc 0%,
+          #0d47a1 40%,
+          #1565c0 70%,
+          #1976d2 100%
+        );
+        height: 170px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 60px;
+        position: relative;
+        overflow: hidden;
+      }
+      .banner-left {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .banner-icon {
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 12px;
+        padding: 10px;
+        font-size: 28px;
+      }
+      .banner-card {
+        background: #f5c518;
+        border-radius: 8px;
+        width: 80px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      }
+      .banner-right {
+        text-align: right;
+        color: white;
+      }
+      .banner-right .sale-text {
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: -1px;
+        line-height: 1;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+      }
+      .banner-right .sale-sub {
+        font-size: 13px;
+        letter-spacing: 4px;
+        opacity: 0.9;
+        font-weight: 600;
+      }
+      .heart-icon {
+        position: absolute;
+        right: 60px;
+        top: 20px;
+        background: white;
+        border-radius: 12px;
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      /* NAV */
+      .nav {
+        background: white;
+        display: flex;
+        justify-content: center;
+        gap: 0;
+        border-bottom: 1px solid #e0e0e0;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+      }
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 16px 28px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+        color: #555;
+        border-bottom: 3px solid transparent;
+        transition: all 0.2s;
+      }
+      .nav-item:hover,
+      .nav-item.active {
+        color: #2874f0;
+        border-bottom-color: #2874f0;
+      }
+      .nav-item .nav-icon {
+        font-size: 18px;
+      }
+
+      /* MAIN LAYOUT */
+      .main {
+        display: grid;
+        grid-template-columns: 260px 1fr 300px;
+        gap: 16px;
+        max-width: 1400px;
+        margin: 16px auto;
+        padding: 0 16px;
+      }
+
+      /* SEARCH BAR */
+      .search-bar-row {
+        grid-column: 1 / -1;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 4px;
+      }
+      .search-wrap {
+        flex: 1;
+        position: relative;
+      }
+      .search-wrap input {
+        width: 100%;
+        padding: 10px 16px 10px 40px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+        background: white;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .search-wrap input:focus {
+        border-color: #2874f0;
+      }
+      .search-icon {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #888;
+        font-size: 16px;
+      }
+      .category-wrap {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .category-wrap label {
+        font-size: 14px;
+        color: #555;
+        font-weight: 500;
+      }
+      .category-wrap select {
+        padding: 9px 14px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+        background: white;
+        cursor: pointer;
+        outline: none;
+      }
+
+      /* CART PANEL */
+      .cart-panel {
+        background: white;
+        border-radius: 8px;
+        padding: 18px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        height: fit-content;
+      }
+      .cart-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: #2874f0;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .cart-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 0;
+        border-bottom: 1px solid #f0f0f0;
+        position: relative;
+      }
+      .cart-item-img {
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+        border-radius: 6px;
+        background: #f5f5f5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+      }
+      .cart-item-info {
+        flex: 1;
+      }
+      .cart-item-name {
+        font-size: 13px;
+        font-weight: 600;
+        color: #212121;
+      }
+      .cart-item-price {
+        font-size: 13px;
+        color: #2874f0;
+        font-weight: 700;
+        margin-top: 2px;
+      }
+      .cart-remove {
+        cursor: pointer;
+        color: #999;
+        font-size: 16px;
+        padding: 2px 4px;
+        border: none;
+        background: none;
+        border-radius: 4px;
+        transition: color 0.2s;
+      }
+      .cart-remove:hover {
+        color: #e53935;
+      }
+      .cart-total {
+        font-size: 16px;
+        font-weight: 700;
+        margin: 14px 0;
+        color: #212121;
+      }
+      .checkout-btn {
+        width: 100%;
+        background: #2874f0;
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .checkout-btn:hover {
+        background: #1a5dc7;
+      }
+
+      /* PRODUCTS PANEL */
+      .products-panel {
+        background: white;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+      .products-title {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 18px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 16px;
+      }
+      .product-card {
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 14px;
+        text-align: center;
+        transition:
+          box-shadow 0.2s,
+          transform 0.2s;
+        cursor: pointer;
+        background: white;
+      }
+      .product-card:hover {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        transform: translateY(-2px);
+      }
+      .product-img {
+        width: 100%;
+        height: 110px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 50px;
+        margin-bottom: 10px;
+        background: #f8f8f8;
+        border-radius: 6px;
+      }
+      .product-name {
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 6px;
+        color: #212121;
+      }
+      .discount-badge {
+        display: inline-block;
+        background: #e8f5e9;
+        color: #2e7d32;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 4px;
+        margin-bottom: 6px;
+      }
+      .product-category {
+        font-size: 11px;
+        color: #888;
+        margin-bottom: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+      }
+      .product-rating {
+        font-size: 11px;
+        color: #888;
+        margin-bottom: 6px;
+      }
+      .product-price {
+        font-size: 18px;
+        font-weight: 800;
+        color: #212121;
+        margin-bottom: 10px;
+      }
+      .btn-add-cart {
+        width: 100%;
+        background: white;
+        color: #2874f0;
+        border: 1.5px solid #2874f0;
+        padding: 7px;
+        border-radius: 5px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        margin-bottom: 6px;
+        transition: all 0.2s;
+      }
+      .btn-add-cart:hover {
+        background: #2874f0;
+        color: white;
+      }
+      .btn-buy-now {
+        width: 100%;
+        background: #ff9f00;
+        color: white;
+        border: none;
+        padding: 7px;
+        border-radius: 5px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .btn-buy-now:hover {
+        background: #e68900;
+      }
+
+      /* AI BOT PANEL */
+      .ai-panel {
+        background: white;
+        border-radius: 8px;
+        padding: 18px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        display: flex;
+        flex-direction: column;
+        height: 520px;
+      }
+      .ai-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: #2874f0;
+        margin-bottom: 4px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .ai-subtitle {
+        font-size: 12px;
+        color: #888;
+        margin-bottom: 14px;
+      }
+      .ai-messages {
+        flex: 1;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 12px;
+        padding-right: 2px;
+      }
+      .ai-messages::-webkit-scrollbar {
+        width: 4px;
+      }
+      .ai-messages::-webkit-scrollbar-thumb {
+        background: #ddd;
+        border-radius: 4px;
+      }
+      .msg-user {
+        background: #e3f2fd;
+        color: #1565c0;
+        padding: 8px 12px;
+        border-radius: 12px 12px 2px 12px;
+        font-size: 13px;
+        font-weight: 600;
+        align-self: flex-end;
+        max-width: 90%;
+      }
+      .msg-user::before {
+        content: "You: ";
+        font-weight: 700;
+      }
+      .msg-bot {
+        background: #f3f0ff;
+        color: #212121;
+        padding: 10px 12px;
+        border-radius: 12px 12px 12px 2px;
+        font-size: 13px;
+        align-self: flex-start;
+        max-width: 95%;
+        line-height: 1.5;
+      }
+      .msg-bot-label {
+        font-weight: 700;
+        color: #2874f0;
+        display: block;
+        margin-bottom: 4px;
+        font-size: 12px;
+      }
+      .msg-thinking {
+        background: #f3f0ff;
+        padding: 10px 12px;
+        border-radius: 12px;
+        font-size: 13px;
+        color: #888;
+        font-style: italic;
+        display: flex;
+        gap: 4px;
+        align-items: center;
+      }
+      .dot-anim {
+        display: flex;
+        gap: 3px;
+      }
+      .dot-anim span {
+        width: 6px;
+        height: 6px;
+        background: #9c8dff;
+        border-radius: 50%;
+        animation: bounce 1.2s infinite;
+      }
+      .dot-anim span:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .dot-anim span:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+      @keyframes bounce {
+        0%,
+        60%,
+        100% {
+          transform: translateY(0);
+        }
+        30% {
+          transform: translateY(-5px);
+        }
+      }
+
+      .ai-input-row {
+        display: flex;
+        gap: 8px;
+      }
+      .ai-input-row input {
+        flex: 1;
+        padding: 9px 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 13px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .ai-input-row input:focus {
+        border-color: #2874f0;
+      }
+      .ai-send-btn {
+        background: #2874f0;
+        color: white;
+        border: none;
+        padding: 9px 18px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .ai-send-btn:hover {
+        background: #1a5dc7;
+      }
+      .ai-send-btn:disabled {
+        background: #aaa;
+        cursor: not-allowed;
+      }
+
+      .ollama-status {
+        font-size: 11px;
+        color: #888;
+        text-align: center;
+        margin-top: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+      }
+      .status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #4caf50;
+        display: inline-block;
+        animation: pulse 2s infinite;
+      }
+      .status-dot.offline {
+        background: #f44336;
+        animation: none;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.4;
+        }
+      }
+
+      /* FOOTER */
+      .footer {
+        text-align: center;
+        padding: 20px;
+        font-size: 13px;
+        color: #666;
+        margin-top: 8px;
+      }
+
+      /* TOAST */
+      .toast {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%) translateY(80px);
+        background: #323232;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        z-index: 999;
+        transition: transform 0.3s ease;
+      }
+      .toast.show {
+        transform: translateX(-50%) translateY(0);
+      }
+
+      .empty-cart {
+        text-align: center;
+        color: #aaa;
+        font-size: 13px;
+        padding: 14px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <div class="header"><span>🛒</span> FlipAssist Commerce</div>
+
+    <!-- BANNER -->
+    <div class="banner">
+      <div class="banner-left">
+        <div class="banner-icon">📱</div>
+        <div class="banner-icon">🎮</div>
+        <div class="banner-icon">📷</div>
+        <div class="banner-card">💳</div>
+      </div>
+      <div class="heart-icon">❤️</div>
+      <div class="banner-right">
+        <div class="sale-text">ONLINE<br />SALE</div>
+        <div class="sale-sub">LIMITED TIME OFFER</div>
+      </div>
+    </div>
+
+    <!-- NAV -->
+    <div class="nav">
+      <div class="nav-item active" onclick="filterCategory('Mobiles')">
+        <span class="nav-icon">📱</span> Mobiles
+      </div>
+      <div class="nav-item" onclick="filterCategory('Laptops')">
+        <span class="nav-icon">💻</span> Laptops
+      </div>
+      <div class="nav-item" onclick="filterCategory('Electronics')">
+        <span class="nav-icon">🎧</span> Electronics
+      </div>
+      <div class="nav-item" onclick="filterCategory('Fashion')">
+        <span class="nav-icon">👗</span> Fashion
+      </div>
+      <div class="nav-item" onclick="filterCategory('All')">
+        <span class="nav-icon">🏠</span> Home
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+      <!-- SEARCH ROW -->
+      <div class="search-bar-row">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search Products"
+            oninput="renderProducts()"
+          />
+        </div>
+        <div class="category-wrap">
+          <label>Category</label>
+          <select id="categorySelect" onchange="renderProducts()">
+            <option value="All">All</option>
+            <option value="Mobiles">Mobiles</option>
+            <option value="Laptops">Laptops</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Fashion">Fashion</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- CART -->
+      <div class="cart-panel">
+        <div class="cart-title">🛒 My Cart (<span id="cartCount">0</span>)</div>
+        <div id="cartItems">
+          <div class="empty-cart">Your cart is empty</div>
+        </div>
+        <div class="cart-total" id="cartTotal" style="display: none">
+          Total: <span id="totalPrice">₹0</span>
+        </div>
+        <button
+          class="checkout-btn"
+          onclick="checkout()"
+          id="checkoutBtn"
+          style="display: none"
+        >
+          🛍️ Checkout
+        </button>
+      </div>
+
+      <!-- PRODUCTS -->
+      <div class="products-panel">
+        <div class="products-title">🔥 Popular Products</div>
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+
+      <!-- AI BOT -->
+      <div class="ai-panel">
+        <div class="ai-title">🤖 FlipAssist AI</div>
+        <div class="ai-subtitle">Ask anything...</div>
+        <div class="ai-messages" id="aiMessages">
+          <div class="msg-bot">
+            <span class="msg-bot-label">FlipAssist AI:</span>
+            Hi! I'm your shopping assistant. Ask me about products, comparisons,
+            or recommendations!
+          </div>
+        </div>
+        <div class="ai-input-row">
+          <input
+            type="text"
+            id="aiInput"
+            placeholder="Type your question..."
+            onkeydown="if (event.key === 'Enter') sendMessage();"
+          />
+          <button class="ai-send-btn" id="sendBtn" onclick="sendMessage()">
+            Send
+          </button>
+        </div>
+        <div class="ollama-status">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Connecting to Backend...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      🛒 © 2026 FlipAssist Commerce AI<br />
+      <small>🤖 Powered by Ollama (Local AI) + Vanilla JS</small>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+      // ── PRODUCTS DATA ──
+      const PRODUCTS = [
+        {
+          id: 1,
+          name: "iPhone 15",
+          category: "Mobiles",
+
+          price: 79999,
+          rating: 4.8,
+          discount: 20,
+          image: "images/iphone.jpg",
+        },
+        {
+          id: 2,
+          name: "Samsung Galaxy S25",
+          image: "images/samsung.jpg",
+
+          category: "Mobiles",
+          price: 69999,
+          rating: 4.7,
+          discount: 20,
+        },
+        {
+          id: 3,
+          name: "Boat Earbuds",
+          image: "images/boat.jpg",
+
+          category: "Electronics",
+          price: 1499,
+          rating: 4.4,
+          discount: 20,
+        },
+        {
+          id: 4,
+          name: "HP Laptop",
+
+          category: "Laptops",
+          price: 59999,
+          rating: 4.6,
+          discount: 20,
+          image: "images/hp.jpg",
+        },
+        {
+          id: 5,
+          name: "OnePlus 12",
+
+          category: "Mobiles",
+          price: 64999,
+          rating: 4.5,
+          discount: 15,
+          image: "images/oneplus.jpg",
+        },
+        {
+          id: 6,
+          name: "Dell XPS 15",
+
+          category: "Laptops",
+          price: 129999,
+          rating: 4.8,
+          discount: 10,
+          image: "images/dell.jpg",
+        },
+        {
+          id: 7,
+          name: "Sony WH-1000XM5",
+          emoji: "🎧",
+          category: "Electronics",
+          price: 24999,
+          rating: 4.7,
+          discount: 25,
+          image: "images/sony.jpg",
+        },
+        {
+          id: 8,
+          name: "Nike Air Max",
+
+          category: "Fashion",
+          price: 8999,
+          rating: 4.3,
+          discount: 30,
+          image: "images/nike.jpg",
+        },
+      ];
+
+      // ── CART STATE ──
+      let cart = [];
+      let currentCategory = "All";
+
+      // ── RENDER PRODUCTS ──
+      function renderProducts() {
+        const search = document
+          .getElementById("searchInput")
+          .value.toLowerCase();
+        const category = document.getElementById("categorySelect").value;
+        const grid = document.getElementById("productsGrid");
+
+        const filtered = PRODUCTS.filter(
+          (p) =>
+            (category === "All" || p.category === category) &&
+            p.name.toLowerCase().includes(search),
+        );
+
+        if (filtered.length === 0) {
+          grid.innerHTML =
+            '<div class="empty-cart" style="grid-column:1/-1;padding:30px">No products found.</div>';
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map(
+            (p) => `
+          <div class="product-card">
+            <div class="product-img">
+  <img src="${p.image}" alt="${p.name}"
+       style="width:100%;height:100%;object-fit:contain;">
+</div>
+            <div class="product-name">${p.name}</div>
+            <div class="discount-badge">🔥 ${p.discount}% OFF</div>
+            <div class="product-category">📁 ${p.category}</div>
+            <div class="product-rating">⭐ ${p.rating} / 5</div>
+            <div class="product-price">₹${p.price.toLocaleString("en-IN")}</div>
+            <button class="btn-add-cart" onclick="addToCart(${p.id})">🛒 Add To Cart</button>
+            <button class="btn-buy-now" onclick="buyNow(${p.id})">⚡ Buy Now</button>
+          </div>
+        `,
+          )
+          .join("");
+      }
+
+      function filterCategory(cat) {
+        currentCategory = cat;
+        document.getElementById("categorySelect").value = cat;
+        document
+          .querySelectorAll(".nav-item")
+          .forEach((el) => el.classList.remove("active"));
+        event.target.closest(".nav-item").classList.add("active");
+        renderProducts();
+      }
+
+      // ── CART LOGIC ──
+      function addToCart(id) {
+        const product = PRODUCTS.find((p) => p.id === id);
+        const existing = cart.find((c) => c.id === id);
+        if (existing) {
+          existing.qty = (existing.qty || 1) + 1;
+        } else {
+          cart.push({ ...product, qty: 1 });
+        }
+        renderCart();
+        showToast(`✅ ${product.name} added to cart!`);
+      }
+
+      function removeFromCart(id) {
+        cart = cart.filter((c) => c.id !== id);
+        renderCart();
+      }
+
+      function buyNow(id) {
+        addToCart(id);
+        showToast(`⚡ Proceeding to buy!`);
+      }
+
+      function renderCart() {
+        const container = document.getElementById("cartItems");
+        const countEl = document.getElementById("cartCount");
+        const totalEl = document.getElementById("totalPrice");
+        const totalWrap = document.getElementById("cartTotal");
+        const checkoutBtn = document.getElementById("checkoutBtn");
+
+        countEl.textContent = cart.reduce((s, c) => s + (c.qty || 1), 0);
+
+        if (cart.length === 0) {
+          container.innerHTML =
+            '<div class="empty-cart">Your cart is empty</div>';
+          totalWrap.style.display = "none";
+          checkoutBtn.style.display = "none";
+          return;
+        }
+
+        container.innerHTML = cart
+          .map(
+            (c) => `
+          <div class="cart-item">
+   <div class="cart-item-img">
+  <img src="${c.image}"
+       style="width:40px;height:40px;object-fit:contain;">
+</div>
+            <div class="cart-item-info">
+              <div class="cart-item-name">${c.name}${c.qty > 1 ? ` x${c.qty}` : ""}</div>
+              <div class="cart-item-price">₹${(c.price * (c.qty || 1)).toLocaleString("en-IN")}</div>
+            </div>
+            <button class="cart-remove" onclick="removeFromCart(${c.id})">✕</button>
+          </div>
+        `,
+          )
+          .join("");
+
+        const total = cart.reduce((s, c) => s + c.price * (c.qty || 1), 0);
+        totalEl.textContent = `₹${total.toLocaleString("en-IN")}`;
+        totalWrap.style.display = "block";
+        checkoutBtn.style.display = "block";
+      }
+
+      function checkout() {
+        showToast("🎉 Order placed successfully!");
+        setTimeout(() => {
+          cart = [];
+          renderCart();
+        }, 1000);
+      }
+
+      // ── TOAST ──
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2500);
+      }
+
+      // ── OLLAMA AI ──
+      const API_URL = "http://127.0.0.1:8000/ai/chat";
+      let ollamaOnline = false;
+
+      async function checkOllamaStatus() {
+        const dot = document.getElementById("statusDot");
+        const text = document.getElementById("statusText");
+
+        try {
+          const res = await fetch("http://127.0.0.1:8000/");
+
+          if (res.ok) {
+            dot.classList.remove("offline");
+            dot.style.background = "#4CAF50";
+            text.textContent = "Backend Connected";
+          }
+        } catch (err) {
+          dot.classList.add("offline");
+          text.textContent = "Backend Offline";
+        }
+      }
+      async function sendMessage() {
+        const input = document.getElementById("aiInput");
+        const btn = document.getElementById("sendBtn");
+        const msg = input.value.trim();
+        if (!msg) return;
+
+        input.value = "";
+        btn.disabled = true;
+
+        appendUserMsg(msg);
+        const thinkId = appendThinking();
+        try {
+          const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              message: msg,
+            }),
+          });
+
+          const data = await response.json();
+
+          removeThinking(thinkId);
+
+          appendBotMsg(data.answer);
+        } catch (err) {
+          removeThinking(thinkId);
+
+          appendBotMsg("Backend connection failed. Check FastAPI server.");
+
+          console.error(err);
+        }
+
+        btn.disabled = false;
+
+        input.focus();
+      }
+
+      // Build context with products info
+
+      // Fallback smart responses when Ollama is offline
+
+      function getFallbackResponse(msg) {
+        const m = msg.toLowerCase();
+        if (m.includes("best mobile") || m.includes("phone under")) {
+          const budget = msg.match(/\d+/)?.[0];
+          if (budget && parseInt(budget) <= 70000)
+            return "Samsung Galaxy S25 at ₹69,999 is excellent under ₹70,000 — great camera, fast processor, and long battery life!";
+          if (budget && parseInt(budget) <= 65000)
+            return "OnePlus 12 at ₹64,999 is a flagship killer — blazing fast with a gorgeous display!";
+          return "For the best mobile, check out iPhone 15 (₹79,999) for premium quality or Samsung Galaxy S25 (₹69,999) for value!";
+        }
+        if (m.includes("laptop"))
+          return "HP Laptop at ₹59,999 (20% off) is our bestseller for everyday use. For power users, the Dell XPS 15 at ₹1,29,999 is unmatched!";
+        if (m.includes("earbuds") || m.includes("headphone"))
+          return "Boat Earbuds at just ₹1,499 offer great value! For premium audio, Sony WH-1000XM5 at ₹24,999 has best-in-class noise cancellation!";
+        if (
+          m.includes("cheap") ||
+          m.includes("budget") ||
+          m.includes("affordable")
+        )
+          return "Best budget picks: Boat Earbuds (₹1,499), Nike Air Max (₹8,999), and OnePlus 12 (₹64,999) for mobiles!";
+        if (m.includes("fashion") || m.includes("shoes"))
+          return "Nike Air Max at ₹8,999 (30% off!) is trending right now!";
+        if (m.includes("discount") || m.includes("offer") || m.includes("sale"))
+          return "All products have 10–30% off! Best deals: Nike Air Max 30% off, Sony headphones 25% off, and Boat Earbuds 20% off!";
+        return `I'm currently running in offline mode. I can still help! We have great deals on mobiles (iPhone 15, Samsung Galaxy S25), laptops (HP, Dell), earbuds, and fashion. What are you looking for?`;
+      }
+
+      function appendUserMsg(msg) {
+        const msgs = document.getElementById("aiMessages");
+        const el = document.createElement("div");
+        el.className = "msg-user";
+        el.textContent = msg;
+        msgs.appendChild(el);
+        msgs.scrollTop = msgs.scrollHeight;
+      }
+
+      function appendBotMsg(msg) {
+        const msgs = document.getElementById("aiMessages");
+        const el = document.createElement("div");
+        el.className = "msg-bot";
+        el.innerHTML = `<span class="msg-bot-label">FlipAssist AI:</span>${msg}`;
+        msgs.appendChild(el);
+        msgs.scrollTop = msgs.scrollHeight;
+      }
+
+      let thinkCounter = 0;
+      function appendThinking() {
+        const msgs = document.getElementById("aiMessages");
+        const id = "think-" + ++thinkCounter;
+        const el = document.createElement("div");
+        el.className = "msg-thinking";
+        el.id = id;
+        el.innerHTML = `<span>Thinking</span><div class="dot-anim"><span></span><span></span><span></span></div>`;
+        msgs.appendChild(el);
+        msgs.scrollTop = msgs.scrollHeight;
+        return id;
+      }
+      function removeThinking(id) {
+        const el = document.getElementById(id);
+        if (el) el.remove();
+      }
+
+      // ── INIT ──
+      renderProducts();
+      renderCart();
+
+      // Quick suggestions
+      document.getElementById("aiInput").addEventListener("focus", function () {
+        if (!this.placeholder.includes("e.g.")) {
+          this.placeholder = "e.g. Best mobile under 70000?";
+        }
+      });
+      checkOllamaStatus();
+      setInterval(checkOllamaStatus, 5000);
+    </script>
+  </body>
+</html>
